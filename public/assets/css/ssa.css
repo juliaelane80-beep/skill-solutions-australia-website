@@ -15,6 +15,7 @@
   --ssa-white: #FFFFFF;
   --ssa-lime: #F4EE42;
   --ssa-field: #53645B;
+  --ssa-footer-lime: #C4DF45;
   --ssa-sans: "Inter", Arial, sans-serif;
   --ssa-serif: "Playfair Display", Georgia, serif;
   --ssa-shadow: 0 2px 8px rgb(6 38 20 / .12);
@@ -113,7 +114,7 @@ a { color: var(--ssa-green); }
   background: var(--ssa-deep);
   background-image:
     linear-gradient(90deg, rgb(6 38 20 / .92), rgb(6 38 20 / .68) 48%, rgb(6 38 20 / .10) 100%),
-    url("../images/photos/sydney-harbour-office.jpg");
+    url("../images/photos/sydney-harbour-office.webp");
   background-size: cover;
   background-position: center, center 45%;
 }
@@ -178,7 +179,7 @@ a { color: var(--ssa-green); }
   background-color: var(--ssa-deep);
   background-image:
     linear-gradient(rgb(7 57 36 / .62), rgb(7 57 36 / .62)),
-    url("../images/photos/job-seekers-office.jpg");
+    url("../images/photos/job-seekers-office.webp");
   background-size: cover;
   background-position: center, center 18%;
 }
@@ -322,7 +323,7 @@ a { color: var(--ssa-green); }
 .ssa-employers .ssa-jobs-hero {
   background-image:
     linear-gradient(rgb(7 57 36 / .62), rgb(7 57 36 / .62)),
-    url("../images/photos/employers-office.jpg");
+    url("../images/photos/employers-office.webp");
   background-position: center, 80% center;
 }
 .ssa-employers .ssa-jobs-hero h1 { max-width: 23ch; font-size: clamp(2.4rem, 4.1vw, 4.5rem); }
@@ -356,7 +357,7 @@ a { color: var(--ssa-green); }
 .ssa-industries .ssa-jobs-hero {
   background-image:
     linear-gradient(rgb(7 57 36 / .62), rgb(7 57 36 / .62)),
-    url("../images/photos/industries-team.jpg");
+    url("../images/photos/industries-team.webp");
   background-position: center, 70% 12%;
 }
 .ssa-industries .ssa-jobs-hero h1 { max-width: 13ch; }
@@ -365,8 +366,7 @@ a { color: var(--ssa-green); }
 .ssa-industry-row + .ssa-industry-row { margin-top: 1rem; }
 .ssa-industry-card, .ssa-industry-panel { border-radius: .65rem; background: var(--ssa-white); box-shadow: var(--ssa-shadow); }
 .ssa-industry-card { flex: 0 1 calc((100% - 3rem) / 4); min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
-/* Wide crop keeps the small source images (396px wide, 172px tall at the shortest) from being enlarged. */
-.ssa-industry-card img { display: block; width: 100%; height: auto; aspect-ratio: 11 / 5; object-fit: cover; object-position: center 25%; }
+.ssa-industry-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .ssa-industry-card, .ssa-industry-panel { text-align: center; }
 .ssa-industry-card-copy { padding: 1rem; }
 .ssa-industry-card h2 { font-size: clamp(1.2rem, 2vw, 1.65rem); }
@@ -412,7 +412,7 @@ a { color: var(--ssa-green); }
   padding-block: clamp(2.8rem, 6vw, 6rem);
   background-image:
     linear-gradient(90deg, rgb(6 38 20 / .98), rgb(6 38 20 / .88) 42%, rgb(6 38 20 / .2) 70%, transparent),
-    url("../images/photos/about-office.jpg");
+    url("../images/photos/about-office.webp");
   background-size: cover;
   background-position: center, center 48%;
 }
@@ -470,7 +470,7 @@ a { color: var(--ssa-green); }
   background: var(--ssa-deep);
   background-image:
     linear-gradient(90deg, #062614 0%, rgb(6 38 20 / .95) 29%, rgb(6 38 20 / .62) 39%, transparent 58%),
-    url("../images/photos/contact-hobart-waterfront.jpg");
+    url("../images/photos/contact-hobart-waterfront.webp");
   background-size: cover;
   background-position: center, center 48%;
 }
@@ -543,23 +543,68 @@ html:not(.js) #f-submit { display: none; }
 .ssa-notfound .ssa-outline:hover { color: var(--ssa-white); background: var(--ssa-green); border-color: var(--ssa-white); }
 .ssa-notfound a:focus-visible { outline: 2px solid var(--ssa-white); outline-offset: 3px; }
 
-/* ---------- Footer ---------- */
-.ssa-footer { border-top: 1px solid #dcdcdc; background: var(--ssa-cream); }
+/* ---------- Footer (V6: forest green, lime headings, decorative wave) ---------- */
+.ssa-footer { color: #FFFFFF; background: var(--ssa-green); }
 .ssa-footer-inner {
   width: min(100% - 2rem, 92rem);
   margin-inline: auto;
-  padding-block: clamp(1.75rem, 4vw, 3rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem) 0;
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1.4fr;
-  gap: 2rem;
+  gap: 1.75rem 3rem;
+  align-items: start;
 }
-.ssa-footer-brand img { display: block; width: min(100%, 15rem); height: auto; }
-.ssa-footer p { margin: .75rem 0 0; }
-.ssa-footer-abn { font-size: .9rem; }
-.ssa-footer h2 { margin: 0 0 .5rem; font: 700 .9rem/1.2 var(--ssa-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ssa-deep); }
-.ssa-footer ul { margin: 0; padding: 0; list-style: none; }
-.ssa-footer li a { display: inline-flex; align-items: center; min-height: 2.25rem; overflow-wrap: anywhere; }
-.ssa-footer a:focus-visible { outline: 2px solid var(--ssa-ink); outline-offset: 3px; }
+.ssa-footer-brand img { display: block; width: min(100%, 16rem); height: auto; }
+.ssa-footer-brand p { margin: .9rem 0 0; line-height: 1.45; }
+.ssa-footer-cols { display: grid; grid-template-columns: auto minmax(0, 1fr); min-width: 0; }
+.ssa-footer-cols > :first-child { padding-right: clamp(1.25rem, 5vw, 3rem); }
+.ssa-footer-cols > :last-child { min-width: 0; padding-left: clamp(1.25rem, 4vw, 2.5rem); border-left: 1px solid rgb(255 255 255 / .35); }
+.ssa-footer h2 { margin: 0 0 .6rem; color: var(--ssa-footer-lime); font: 700 1rem/1.2 var(--ssa-sans); letter-spacing: .08em; text-transform: uppercase; }
+.ssa-footer ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.ssa-footer a { color: #FFFFFF; text-decoration: underline; text-underline-offset: .2em; }
+.ssa-footer a:hover { color: var(--ssa-footer-lime); }
+.ssa-footer a:focus-visible { outline: 2px solid var(--ssa-footer-lime); outline-offset: 3px; border-radius: 2px; }
+.ssa-footer-contact a { display: inline-flex; align-items: flex-start; gap: .65rem; min-height: 2.25rem; overflow-wrap: anywhere; }
+.ssa-footer-contact svg { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .1rem; fill: currentColor; }
+.ssa-footer-contact .ssa-linkedin { text-decoration: none; }
+.ssa-footer-contact .ssa-linkedin svg { width: 1.75rem; height: 1.75rem; }
+.ssa-footer-wave { display: block; width: 100%; height: clamp(5rem, 13vw, 10rem); margin-top: .75rem; }
+@media (min-width: 56rem) {
+  .ssa-footer-inner { grid-template-columns: auto auto; justify-content: space-between; }
+}
+
+/* ---------- Coaching landing pages ---------- */
+.ssa-hero-img { position: relative; isolation: isolate; overflow: hidden; }
+.ssa-jobs .ssa-jobs-hero.ssa-hero-img { background-image: none; background-color: var(--ssa-band); }
+.ssa-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.ssa-hero-img::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(7 57 36 / .62); }
+.ssa-coach .ssa-jobs-hero h1 { max-width: 22ch; font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
+.ssa-breadcrumb { margin: 0 0 .9rem; font-size: .9rem; }
+.ssa-breadcrumb ol { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.ssa-breadcrumb li + li::before { content: "/"; margin-right: .4rem; opacity: .7; }
+.ssa-breadcrumb a { color: var(--ssa-white); }
+.ssa-coach-section { padding-block: clamp(1.5rem, 3vw, 3rem); text-align: center; }
+.ssa-coach-section > p { max-width: 62ch; margin: .75rem auto 0; }
+.ssa-coach-section .ssa-button { margin-top: 1.25rem; }
+.ssa-coach-narrow { max-width: 52rem; margin-inline: auto; }
+.ssa-bullets { max-width: 46rem; margin: 1.25rem auto 0; padding-left: 1.25rem; text-align: left; }
+.ssa-bullets li + li { margin-top: .5rem; }
+.ssa-components { counter-reset: component; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; text-align: left; }
+.ssa-components li { counter-increment: component; padding: 1.25rem 1.25rem 1.25rem 3.75rem; position: relative; border-radius: .5rem; background: var(--ssa-white); box-shadow: var(--ssa-shadow); }
+.ssa-components li::before { content: counter(component); position: absolute; left: 1.1rem; top: 1.2rem; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: var(--ssa-white); background: var(--ssa-green); font-weight: 700; font-size: .95rem; }
+.ssa-components li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ssa-components--plain li { padding-left: 1.25rem; }
+.ssa-components--plain li::before { display: none; }
+.ssa-components h3 { margin: 0 0 .4rem; font-size: 1.2rem; }
+.ssa-components p { margin: 0; }
+.ssa-jobs-services article h3 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ssa-jobs-services article h3 a:hover { color: var(--ssa-green); }
+.ssa-back-link { margin-top: 1.5rem; text-align: center; }
+@media (min-width: 60.01rem) {
+  .ssa-jobs-services.ssa-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 48rem) {
+  .ssa-components { grid-template-columns: 1fr; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 70rem) {
@@ -580,7 +625,6 @@ html:not(.js) #f-submit { display: none; }
 @media (max-width: 60rem) {
   .ssa-employers-process, .ssa-employers-close { grid-template-columns: 1fr; }
   .ssa-jobs-services { grid-template-columns: 1fr; }
-  .ssa-footer-inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 48rem) {
   .ssa-jobs-hero {
@@ -588,18 +632,18 @@ html:not(.js) #f-submit { display: none; }
     min-height: 32rem;
     background-image:
       linear-gradient(0deg, #073924 8%, rgb(7 57 36 / .92) 52%, rgb(7 57 36 / .22) 100%),
-      url("../images/photos/job-seekers-office.jpg");
+      url("../images/photos/job-seekers-office.webp");
     background-position: center, center 18%;
   }
   .ssa-employers .ssa-jobs-hero {
     background-image:
       linear-gradient(0deg, #073924 8%, rgb(7 57 36 / .92) 52%, rgb(7 57 36 / .22) 100%),
-      url("../images/photos/employers-office.jpg");
+      url("../images/photos/employers-office.webp");
   }
   .ssa-industries .ssa-jobs-hero {
     background-image:
       linear-gradient(0deg, #073924 8%, rgb(7 57 36 / .92) 52%, rgb(7 57 36 / .22) 100%),
-      url("../images/photos/industries-team.jpg");
+      url("../images/photos/industries-team.webp");
   }
   .ssa-jobs-industries, .ssa-jobs-benefits ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ssa-employers-process ol { grid-template-columns: 1fr; }
@@ -607,7 +651,7 @@ html:not(.js) #f-submit { display: none; }
   .ssa-contact-hero {
     background-image:
       linear-gradient(0deg, #062614 0%, rgb(6 38 20 / .9) 55%, rgb(6 38 20 / .45)),
-      url("../images/photos/contact-hobart-waterfront.jpg");
+      url("../images/photos/contact-hobart-waterfront.webp");
     background-position: center, 68% center;
   }
 }
@@ -617,7 +661,7 @@ html:not(.js) #f-submit { display: none; }
   .ssa-about-hero {
     background-image:
       linear-gradient(0deg, #073924 8%, rgb(7 57 36 / .9) 55%, rgb(7 57 36 / .5)),
-      url("../images/photos/about-office.jpg");
+      url("../images/photos/about-office.webp");
     background-position: center, 72% center;
   }
 }
@@ -631,12 +675,11 @@ html:not(.js) #f-submit { display: none; }
   .ssa-hero {
     background-image:
       linear-gradient(0deg, rgb(6 38 20 / .98), rgb(6 38 20 / .82) 55%, rgb(6 38 20 / .28)),
-      url("../images/photos/sydney-harbour-office.jpg");
+      url("../images/photos/sydney-harbour-office.webp");
     background-position: center, 62% center;
   }
   .ssa-hero-inner { padding-bottom: 2.5rem; }
   .ssa-pathways { grid-template-columns: 1fr; }
-  .ssa-footer-inner { grid-template-columns: 1fr; }
 }
 @media (max-width: 34rem) {
   .ssa-industry-card { flex-basis: 100%; }

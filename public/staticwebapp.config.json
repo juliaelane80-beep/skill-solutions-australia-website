@@ -25,18 +25,30 @@
       "rewrite": "/contact.html"
     },
     {
+      "route": "/international-career-coaching",
+      "rewrite": "/international-career-coaching.html"
+    },
+    {
+      "route": "/individual-career-coaching",
+      "rewrite": "/individual-career-coaching.html"
+    },
+    {
+      "route": "/career-coaching-internships",
+      "rewrite": "/career-coaching-internships.html"
+    },
+    {
       "route": "/program",
-      "redirect": "/job-seekers#career-services",
+      "redirect": "/career-coaching-internships",
       "statusCode": 301
     },
     {
       "route": "/career-accelerator",
-      "redirect": "/job-seekers#career-services",
+      "redirect": "/career-coaching-internships",
       "statusCode": 301
     },
     {
       "route": "/pricing",
-      "redirect": "/job-seekers",
+      "redirect": "/career-coaching-internships",
       "statusCode": 301
     },
     {
@@ -80,7 +92,7 @@
     ".webp": "image/webp"
   },
   "globalHeaders": {
-    "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "content-security-policy": "default-src 'self'; script-src 'self' 'sha256-BCwMCqKM2/R+ANmQ2ccYk3R4TV3KgJW3F6Ee09PIxj8=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin"

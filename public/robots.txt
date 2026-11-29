@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://skillssolutionsaustralia.com/sitemap.xml
+Sitemap: https://www.skillssolutionsaustralia.com.au/sitemap.xml

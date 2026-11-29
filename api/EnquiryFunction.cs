@@ -26,6 +26,7 @@ public class EnquiryFunction
         ["job-search-coaching"] = "Job seeker: Job Search & Career Coaching",
         ["individual-coaching"] = "Job seeker: Individual Career Coaching",
         ["internship-coaching"] = "Job seeker: Internship Placement & Coaching",
+        ["international-coaching"] = "Job seeker: International Career Coaching",
         ["employer"] = "Employer: Workforce Needs",
         ["recruitment"] = "Employer: Recruitment & Talent Sourcing",
         ["internship-hosting"] = "Employer: Internship Hosting",

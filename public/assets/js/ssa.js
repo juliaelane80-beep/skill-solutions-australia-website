@@ -110,6 +110,10 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.success) throw new Error(data.error || 'Request failed');
+        // Tell Google Tag Manager once per confirmed enquiry. Only the chosen topic is sent:
+        // never the name, email, phone or message.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'generate_lead', service_interest: payload.service });
         form.reset();
         setStatus('Thanks, your enquiry has been sent. We will be in touch soon.', false);
       } catch (err) {

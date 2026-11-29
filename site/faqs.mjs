@@ -22,3 +22,30 @@ export const hostingFaqs = [
   { q: 'What do we need to provide as a host?', a: p('You’ll need to nominate a workplace mentor who can set tasks, answer questions and give regular feedback. Where the project and team can support it, we recommend hosting two interns so they can work together and learn from each other.') },
   { q: 'What support do you provide during the placement?', a: p('We help define the project, match candidates to the opportunity and stay in touch during the placement. If something needs adjusting, we’ll work with you and the intern to get it back on track.') },
 ];
+
+// V6 coaching landing pages (copy from the V6 developer change list).
+export const programFaqs = [
+  { q: 'Who is the program for?', a: p('Graduates, early-career professionals and experienced job seekers seeking personalised support.') },
+  { q: 'Can you help if I have no Australian work experience?', a: p('Yes. We help identify transferable skills, strengthen applications and explore suitable employment pathways.') },
+  { q: 'Do I need an internship?', a: p('No. Career coaching is available independently.') },
+  { q: 'How long are internships?', a: p('12 weeks, three days per week, with mentoring and a structured training plan.') },
+  { q: 'Do you guarantee employment?', a: p('No. Hiring decisions remain with employers.') },
+  { q: 'Is coaching available Australia-wide?', a: p('Yes. Our career coaching is delivered online across Australia.') },
+];
+
+export const individualFaqs = [
+  { q: 'Can I arrange a single session?', a: p('Yes. Contact us to discuss your requirements.') },
+  { q: 'Can you review an application before submission?', a: p('Yes. We review your CV, cover letter and relevant selection criteria against the position description.') },
+  { q: 'Can you help with government selection criteria?', a: p('Yes. We help structure responses and demonstrate relevant capabilities.') },
+  { q: 'Can you prepare me for a specific interview?', a: p('Yes. Preparation is tailored to the position and employer.') },
+  { q: 'Do you provide LinkedIn assistance?', a: p('Yes. We help strengthen your profile, visibility and personal brand.') },
+];
+
+export const internationalFaqs = [
+  { q: 'Can you help me find employment in Australia while overseas?', a: p('Yes. Online coaching helps you develop targeted job search strategies and strengthen applications.') },
+  { q: 'Can you help create an Australian-standard CV?', a: p('Yes. We help present overseas qualifications and experience in an appropriate format.') },
+  { q: 'Do I need Australian work rights to commence coaching?', a: p('No. Eligibility for specific jobs depends on employer requirements and applicable work rights.') },
+  { q: 'Can you help me find an employer willing to sponsor me?', a: p('We can help research relevant opportunities and develop your strategy. We cannot guarantee sponsorship.') },
+  { q: 'Do you provide migration or visa advice?', a: p('No. Consult an appropriately authorised migration professional for migration advice.') },
+  { q: 'Can I receive coaching before relocating?', a: p('Yes. Coaching is delivered online internationally.') },
+];

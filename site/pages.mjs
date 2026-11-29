@@ -3,7 +3,8 @@
 // pages also work from a plain file server; staticwebapp.config.json maps the clean URLs.
 import { brand, enquiryOptions, enquiryHref } from './content.mjs';
 import { btn, faqList, industryList, testimonials } from './helpers.mjs';
-import { jobSeekerFaqs, recruitmentFaqs, hostingFaqs } from './faqs.mjs';
+import { jobSeekerFaqs, recruitmentFaqs, hostingFaqs, programFaqs, individualFaqs, internationalFaqs } from './faqs.mjs';
+import { coachingPages } from './coaching-pages.mjs';
 import { homeTestimonial, seekerTestimonials, partnerTestimonials } from './testimonials.mjs';
 
 const heroIntro = (text) => `<p class="ssa-jobs-intro">${text}</p>`;
@@ -12,19 +13,11 @@ const home = {
   file: 'index.html',
   path: '/',
   key: 'index',
-  title: 'Skills Solutions Australia | Build your career. Find the right talent.',
+  title: 'Career Coaching, Internships & Recruitment Australia | SSA',
   description:
-    'Personalised career coaching, job application support and internships for job seekers, plus recruitment and labour hire for employers. Australia-wide.',
+    'Personalised career coaching, professional internship placement and recruitment support. Based in Hobart, supporting job seekers and employers across Australia.',
   cta: enquiryHref(),
-  jsonLd: {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: brand.name,
-    url: brand.url,
-    email: brand.email,
-    telephone: '+61414670863',
-    sameAs: [brand.linkedin],
-  },
+  preload: 'assets/images/photos/sydney-harbour-office.webp',
   body: `  <div class="ssa-home">
   <section class="ssa-hero" aria-labelledby="ssa-title">
     <div class="ssa-hero-inner">
@@ -50,9 +43,10 @@ const jobSeekers = {
   file: 'job-seekers.html',
   path: '/job-seekers',
   key: 'job-seekers',
-  title: 'For Job Seekers',
+  preload: 'assets/images/photos/job-seekers-office.webp',
+  title: 'Career Coaching & Employment Support Australia | SSA',
   description:
-    'Personalised coaching, practical job-search support and industry connections for graduates, experienced professionals and career changers.',
+    'Get personalised job search coaching, CV and interview support, and explore professional internship opportunities with Skills Solutions Australia.',
   cta: enquiryHref('career-support'),
   body: `  <div class="ssa-jobs">
   <section class="ssa-jobs-hero ssa-hero-centred" aria-labelledby="jobs-title">
@@ -111,6 +105,25 @@ const jobSeekers = {
     </div>
   </section>
 
+  <section class="ssa-jobs-wrap ssa-jobs-section" aria-labelledby="jobs-explore-title">
+    <h2 id="jobs-explore-title">Explore Our Career Coaching Services</h2>
+    <p>Find out more about how we can support your job search, whether you are in Australia or planning your move from overseas.</p>
+    <div class="ssa-jobs-services">
+      <article>
+        <h3><a href="career-coaching-internships.html">Job Search, Career Coaching &amp; Internships</a></h3>
+        <p>Targeted job search coaching, application support and a structured professional internship option.</p>
+      </article>
+      <article>
+        <h3><a href="individual-career-coaching.html">Individual Career Coaching Services</a></h3>
+        <p>CV, LinkedIn, selection criteria, job application and interview support through flexible online coaching.</p>
+      </article>
+      <article>
+        <h3><a href="international-career-coaching.html">International Career Coaching</a></h3>
+        <p>Prepare for your Australian career from overseas with Australian CV guidance and interview preparation.</p>
+      </article>
+    </div>
+  </section>
+
   ${testimonials({ id: 'seekers-testimonials-title', title: 'Success Stories', items: seekerTestimonials })}
 
   <section class="ssa-jobs-wrap ssa-jobs-section ssa-faqs" aria-labelledby="faq-title">
@@ -125,9 +138,10 @@ const employers = {
   file: 'employers.html',
   path: '/employers',
   key: 'employers',
-  title: 'For Employers',
+  preload: 'assets/images/photos/employers-office.webp',
+  title: 'Recruitment & Talent Solutions Australia | SSA',
   description:
-    'Recruitment and talent sourcing, internship hosting, and contract and labour hire for Australian employers.',
+    'Connect with talent through Skills Solutions Australia. Explore recruitment, workforce support and professional internship opportunities for your organisation.',
   cta: enquiryHref('employer'),
   body: `  <div class="ssa-jobs ssa-employers">
   <section class="ssa-jobs-hero ssa-hero-centred" aria-labelledby="employer-title">
@@ -246,9 +260,10 @@ const industries = {
   file: 'industries.html',
   path: '/industries',
   key: 'industries',
-  title: 'Industries We Support',
+  preload: 'assets/images/photos/industries-team.webp',
+  title: 'Industry Recruitment & Career Support | SSA',
   description:
-    'Career support for job seekers and recruitment, internships and labour hire for employers across IT, engineering, healthcare, finance, business, marketing and AI.',
+    'Explore career and recruitment support across IT, engineering, healthcare, finance, business, marketing and AI transformation.',
   cta: enquiryHref(),
   scripts: ['<script type="module" src="assets/js/industries.js"></script>'],
   body: `  <div class="ssa-jobs ssa-industries">
@@ -277,9 +292,10 @@ const about = {
   file: 'about.html',
   path: '/about',
   key: 'about',
-  title: 'About Us',
+  preload: 'assets/images/photos/about-office.webp',
+  title: 'About Skills Solutions Australia | Career & Talent Specialists',
   description:
-    'Skills Solutions Australia brings people and organisations together through personalised career support, recruitment and workforce solutions. Meet founder and director Julia Lane.',
+    'Meet Skills Solutions Australia, a Hobart-based business connecting people and employers through personalised career and talent services.',
   cta: enquiryHref(),
   body: `  <div class="ssa-about">
   <section class="ssa-about-hero" aria-labelledby="about-title">
@@ -328,9 +344,10 @@ const contact = {
   file: 'contact.html',
   path: '/contact',
   key: 'contact',
-  title: 'Contact',
+  preload: 'assets/images/photos/contact-hobart-waterfront.webp',
+  title: 'Contact Skills Solutions Australia | Hobart & Australia',
   description:
-    'Get in touch with Skills Solutions Australia about career support, recruitment, internships or labour hire. Australia-wide services.',
+    'Enquire about career coaching, internships or recruitment. Based in Hobart, Skills Solutions Australia supports clients across Australia.',
   cta: enquiryHref(),
   body: `  <div class="ssa-contact">
   <section class="ssa-contact-hero" aria-labelledby="contact-title">
@@ -405,8 +422,8 @@ const notFound = {
   file: '404.html',
   path: '/404',
   key: '404',
-  title: 'Page not found',
-  description: 'That page could not be found.',
+  title: 'Page not found | Skills Solutions Australia',
+  description: 'That page could not be found. Use the menu to explore career coaching, recruitment and enquiry information.',
   noindex: true,
   cta: enquiryHref(),
   body: `  <div class="ssa-notfound">
@@ -423,4 +440,4 @@ const notFound = {
   </div>`,
 };
 
-export const pages = [home, jobSeekers, employers, industries, about, contact, notFound];
+export const pages = [home, jobSeekers, employers, industries, about, contact, ...coachingPages, notFound];
