@@ -1,7 +1,7 @@
-using System.Net.Http.Headers;
-using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Azure;
+using Azure.Communication.Email;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
@@ -10,12 +10,14 @@ using Microsoft.Extensions.Logging;
 namespace api;
 
 /// <summary>
-/// Receives website enquiries and delivers them to HubSpot as a contact upsert.
-/// Success is only reported when HubSpot accepts the request, so the site never shows a fake confirmation.
+/// Receives website enquiries and emails them to the business inbox using Azure Communication Services.
+/// Success is only reported when the email service confirms the send, so the site never shows a fake confirmation.
+/// Settings: ACS_CONNECTION_STRING, ENQUIRY_FROM_ADDRESS, and optionally ENQUIRY_TO_ADDRESS.
 /// </summary>
 public class EnquiryFunction
 {
-    private static readonly HttpClient Http = new() { BaseAddress = new Uri("https://api.hubapi.com") };
+    private const string DefaultRecipient = "julia.lane@skillssolutionsaustralia.com.au";
+    private static readonly TimeSpan SendTimeout = TimeSpan.FromSeconds(30);
     private static readonly Regex EmailRegex = new(@"^[^\s@]+@[^\s@]+\.[^\s@]+$", RegexOptions.Compiled);
     private static readonly Regex PhoneRegex = new(@"^[+\d][\d\s()\-]{5,}$", RegexOptions.Compiled);
 
@@ -77,43 +79,49 @@ public class EnquiryFunction
         if (message.Length is < 10 or > 2000) return Fail(400, "Please tell us a little about what you need.");
         if (!Services.TryGetValue(service, out var serviceLabel)) return Fail(400, "Please choose what your enquiry is about.");
 
-        var apiKey = Environment.GetEnvironmentVariable("HUBSPOT_API_KEY");
-        if (string.IsNullOrEmpty(apiKey))
+        var connectionString = Environment.GetEnvironmentVariable("ACS_CONNECTION_STRING");
+        var sender = Environment.GetEnvironmentVariable("ENQUIRY_FROM_ADDRESS");
+        var recipient = Environment.GetEnvironmentVariable("ENQUIRY_TO_ADDRESS");
+        if (string.IsNullOrWhiteSpace(recipient)) recipient = DefaultRecipient;
+        if (string.IsNullOrWhiteSpace(connectionString) || string.IsNullOrWhiteSpace(sender))
         {
-            _logger.LogError("HUBSPOT_API_KEY is not configured.");
+            _logger.LogError("ACS_CONNECTION_STRING or ENQUIRY_FROM_ADDRESS is not configured.");
             return Fail(500, "We could not send your enquiry right now.");
         }
 
-        var parts = name.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        var properties = new Dictionary<string, string>
+        var singleLineName = Regex.Replace(name, @"\s+", " ");
+        var lines = new List<string>
         {
-            ["firstname"] = parts[0],
-            ["lastname"] = parts.Length > 1 ? parts[1] : "",
-            ["email"] = email,
-            ["message"] = $"Website enquiry – {serviceLabel}\n\n{message}",
+            "New enquiry from the Skills Solutions Australia website.",
+            "",
+            $"Topic: {serviceLabel}",
+            $"Name: {singleLineName}",
+            $"Email: {email}",
         };
-        if (phone.Length > 0) properties["phone"] = phone;
-        if (organisation.Length > 0) properties["company"] = organisation;
+        if (phone.Length > 0) lines.Add($"Phone: {phone}");
+        if (organisation.Length > 0) lines.Add($"Organisation: {organisation}");
+        lines.AddRange(new[] { "", "Message:", message, "", "Reply to this email to respond to the enquirer." });
 
-        var payload = new { inputs = new[] { new { idProperty = "email", id = email, properties } } };
-        using var request = new HttpRequestMessage(HttpMethod.Post, "/crm/v3/objects/contacts/batch/upsert")
-        {
-            Content = new StringContent(JsonSerializer.Serialize(payload), Encoding.UTF8, "application/json"),
-        };
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+        var mail = new EmailMessage(
+            sender,
+            new EmailRecipients(new[] { new EmailAddress(recipient) }),
+            new EmailContent($"Website enquiry – {serviceLabel}") { PlainText = string.Join("\n", lines) });
+        // Plain text only, and the visitor is the reply-to (never the sender, which would look spoofed).
+        mail.ReplyTo.Add(new EmailAddress(email, singleLineName));
 
         try
         {
-            using var response = await Http.SendAsync(request);
-            if (!response.IsSuccessStatusCode)
+            using var timeout = new CancellationTokenSource(SendTimeout);
+            var operation = await new EmailClient(connectionString).SendAsync(WaitUntil.Completed, mail, timeout.Token);
+            if (operation.Value.Status != EmailSendStatus.Succeeded)
             {
-                _logger.LogError("HubSpot rejected enquiry: {Status} {Body}", (int)response.StatusCode, await response.Content.ReadAsStringAsync());
+                _logger.LogError("Enquiry email was not sent: {Status}", operation.Value.Status);
                 return Fail(502, "We could not send your enquiry right now.");
             }
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (ex is RequestFailedException or OperationCanceledException or FormatException or ArgumentException or InvalidOperationException)
         {
-            _logger.LogError(ex, "HubSpot request failed.");
+            _logger.LogError(ex, "Enquiry email failed.");
             return Fail(502, "We could not send your enquiry right now.");
         }
 
