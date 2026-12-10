@@ -18,6 +18,17 @@ jobs:
       - uses: actions/checkout@v3
         with:
           submodules: true
+      # Preview (pull request) environments must never be indexed. The committed pages are
+      # production-ready (indexable, canonical on the .com.au domain); only the preview copy is changed.
+      - name: Keep preview environments out of search engines
+        if: github.event_name == 'pull_request'
+        run: |
+          sed -i 's|<meta name="robots" content="index, follow">|<meta name="robots" content="noindex, nofollow">|' public/*.html
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+          rm -f public/sitemap.xml
+      - name: Check production pages are indexable
+        if: github.event_name == 'push'
+        run: node site/check.mjs --production
       - name: Build And Deploy
         id: builddeploy
         uses: Azure/static-web-apps-deploy@v1
